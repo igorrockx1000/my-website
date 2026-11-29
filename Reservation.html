@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <title>Rezerwacja terminu - Olha</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      padding-top: 90px;
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding-top: 110px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Menu hamburger -->
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo" aria-label="Olha home">
+      <img src="images/logo.png" alt="Olha logo" class="nav-logo-image">
+    </a>
+    <div class="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    <ul class="nav-menu">
+      <li><a href="index.html#about" class="nav-link">O mnie</a></li>
+      <li><a href="index.html#services" class="nav-link">Usługi</a></li>
+      <li><a href="index.html#portfolio" class="nav-link">Portfolio</a></li>
+      <li><a href="gallery.html" class="nav-link">Galeria</a></li>
+      <li><a href="index.html#reviews" class="nav-link">Opinie</a></li>
+      <li><a href="index.html#contacts" class="nav-link">Kontakty</a></li>
+    </ul>
+  </div>
+</nav>
+
+  <main style="margin-top: 24px;">
+  <h1>Rezerwacja terminu</h1>
+  <p style="font-size: smaller;">Napisz mi wiadomość poniżej i odpowiem Ci tak szybko jak będę mogła:</p>
+  <p style="font-size: 1.2rem;">Email: <a href="mailto:olch171094@gmail.com">olch171094@gmail.com</a></p>
+
+  <form id="reservationForm" style="max-width: 600px; margin: 24px auto; text-align: left; padding: 0 16px;">
+    <label for="fullName">Imię i nazwisko</label>
+    <input id="fullName" name="fullName" type="text" required style="width: 100%; padding: 10px; margin: 8px 0 16px; border-radius: 8px; border: 1px solid #555; background: #2a2a2a; color: #e0e0e0;">
+
+    <label for="email">Adres e-mail</label>
+    <input id="email" name="email" type="email" required style="width: 100%; padding: 10px; margin: 8px 0 16px; border-radius: 8px; border: 1px solid #555; background: #2a2a2a; color: #e0e0e0;">
+
+    <label for="message">Twoja wiadomość</label>
+    <textarea id="message" name="message" rows="6" required style="width: 100%; padding: 10px; margin: 8px 0 16px; border-radius: 8px; border: 1px solid #555; background: #2a2a2a; color: #e0e0e0;"></textarea>
+
+    <button type="button" onclick="sendReservation()" style="display: block; width: fit-content; padding: 14px 32px; background: #C71585; color: white; text-decoration: none; border-radius: 30px; margin: 0 auto; border: none; cursor: pointer; transition: 0.3s; box-shadow: 0 4px 15px rgba(199,21,133, 0.3); font-size: 16px; font-weight: 500;">Wyślij wiadomość</button>
+  </form>
+  </main>
+
+  <script>
+    function sendReservation() {
+      const fullName = document.getElementById('fullName').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+
+      if (!fullName || !email || !message) {
+        alert('Proszę wypełnić wszystkie pola!');
+        return;
+      }
+
+      const emailBody = `Imię i nazwisko: ${fullName}\nEmail od klienta: ${email}\n\nWiadomość:\n${message}`;
+      const mailtoLink = `mailto:olch171094@gmail.com?subject=Nowa rezerwacja od ${encodeURIComponent(fullName)}&body=${encodeURIComponent(emailBody)}`;
+      
+      window.location.href = mailtoLink;
+      alert('Otworzy się domyślny program poczty. Prosimy wysłać wiadomość.');
+    }
+
+    const hamburger = document.querySelector('.hamburger');
+    const navMenu = document.querySelector('.nav-menu');
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    if (hamburger && navMenu) {
+      hamburger.addEventListener('click', () => {
+        hamburger.classList.toggle('active');
+        navMenu.classList.toggle('active');
+      });
+    }
+
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger?.classList.remove('active');
+        navMenu?.classList.remove('active');
+      });
+    });
+  </script>
+</body>
+</html>

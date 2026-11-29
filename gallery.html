@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <title>Galeria — Olha wizażystka</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- Czcionki -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      padding-top: 90px;
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding-top: 110px;
+      }
+    }
+
+    .gallery-section {
+      padding: 60px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .gallery-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 36px;
+      margin-bottom: 40px;
+      color: #C71585;
+      text-align: center;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .gallery a {
+      position: relative;
+      overflow: hidden;
+      border-radius: 20px;
+      display: block;
+      aspect-ratio: 1/1;
+      background: #2a2a2a;
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      cursor: pointer;
+      border-radius: 20px;
+      transition: all 0.3s ease;
+      border: 1px solid rgba(199,21,133, 0.2);
+    }
+
+    .gallery a:hover img {
+      transform: scale(1.1) rotate(2deg);
+      border-color: rgba(199,21,133, 0.5);
+      filter: brightness(1.1);
+    }
+
+    .gallery a::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 30% 30%, rgba(199,21,133, 0.15), transparent);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      border-radius: 20px;
+      pointer-events: none;
+    }
+
+    .gallery a:hover::after {
+      opacity: 1;
+    }
+
+    @media (max-width: 768px) {
+      .gallery {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 12px;
+      }
+
+      .gallery-title {
+        font-size: 28px;
+        margin-bottom: 30px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .gallery {
+        grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+        gap: 10px;
+      }
+
+      .gallery-title {
+        font-size: 24px;
+        margin-bottom: 20px;
+      }
+
+      .gallery-section {
+        padding: 40px 15px;
+      }
+    }
+
+    /* Lightbox styles */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.9);
+      z-index: 3000;
+      align-items: center;
+      justify-content: center;
+      padding: 30px;
+    }
+
+    .lightbox.active { display: flex; }
+
+    .lightbox-content {
+      position: relative;
+      max-width: 95%;
+      max-height: 95vh;
+    }
+
+    .lightbox-img {
+      max-width: 100%;
+      max-height: 85vh;
+      border-radius: 10px;
+      display: block;
+      margin: 0 auto;
+      object-fit: contain;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: -10px;
+      right: -10px;
+      background: none;
+      border: 2px solid rgba(199,21,133,0.2);
+      color: #C71585;
+      font-size: 28px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+
+    .lightbox-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #fff;
+      background: rgba(20, 20, 20, 0.45);
+      border: 1px solid rgba(199,21,133, 0.4);
+      border-radius: 50%;
+      width: 46px;
+      height: 46px;
+      font-size: 28px;
+      cursor: pointer;
+      z-index: 2100;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .lightbox-nav:hover {
+      background: rgba(199,21,133, 0.75);
+      transform: translateY(-50%) scale(1.05);
+    }
+
+    .lightbox-prev {
+      left: 20px;
+    }
+
+    .lightbox-next {
+      right: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Menu hamburger -->
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo" aria-label="Olha home">
+      <img src="images/logo.png" alt="Olha logo" class="nav-logo-image">
+    </a>
+    <div class="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    <ul class="nav-menu">
+      <li><a href="index.html#about" class="nav-link">O mnie</a></li>
+      <li><a href="index.html#services" class="nav-link">Usługi</a></li>
+      <li><a href="index.html#portfolio" class="nav-link">Portfolio</a></li>
+      <li><a href="gallery.html" class="nav-link">Galeria</a></li>
+      <li><a href="index.html#reviews" class="nav-link">Opinie</a></li>
+      <li><a href="index.html#contacts" class="nav-link">Kontakty</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="gallery-section">
+  <h1 class="gallery-title">Galeria Zdjęć</h1>
+
+  <div class="gallery">
+    <!-- thumbnails: href is '#' and data-full contains encoded path to full image -->
+    <a href="#" class="gallery-item" data-full="photo-gallery/1.jpg"><img src="photo-gallery/1.jpg" alt="Photo 1"></a>
+    <a href="#" class="gallery-item" data-full="photo-gallery/2.jpg"><img src="photo-gallery/2.jpg" alt="Photo 2"></a>
+    <a href="#" class="gallery-item" data-full="photo-gallery/3.jpg"><img src="photo-gallery/3.jpg" alt="Photo 3"></a>
+    <a href="#" class="gallery-item" data-full="photo-gallery/4.jpg"><img src="photo-gallery/4.jpg" alt="Photo 4"></a>
+    <a href="#" class="gallery-item" data-full="photo-gallery/5.jpg"><img src="photo-gallery/5.jpg" alt="Photo 5"></a>
+    <a href="#" class="gallery-item" data-full="photo-gallery/6.jpg"><img src="photo-gallery/6.jpg" alt="Photo 6"></a>
+    <a href="#" class="gallery-item" data-full="photo-gallery/7.jpg"><img src="photo-gallery/7.jpg" alt="Photo 7"></a>
+    <a href="#" class="gallery-item" data-full="photo-gallery/8.jpg"><img src="photo-gallery/8.jpg" alt="Photo 8"></a>
+    <a href="#" class="gallery-item" data-full="photo-gallery/9.jpg"><img src="photo-gallery/9.jpg" alt="Photo 9"></a>
+    <a href="#" class="gallery-item" data-full="photo-gallery/10.jpg"><img src="photo-gallery/10.jpg" alt="Photo 10"></a>
+    <a href="#" class="gallery-item" data-full="photo-gallery/11.jpg"><img src="photo-gallery/11.jpg" alt="Photo 11"></a>
+    <a href="#" class="gallery-item" data-full="photo-gallery/12.jpg"><img src="photo-gallery/12.jpg" alt="Photo 12"></a>
+    <a href="#" class="gallery-item" data-full="photo-gallery/13.jpg"><img src="photo-gallery/13.jpg" alt="Photo 13"></a>
+    <a href="#" class="gallery-item" data-full="photo-gallery/14.jpg"><img src="photo-gallery/14.jpg" alt="Photo 14"></a>
+    <a href="#" class="gallery-item" data-full="photo-gallery/15.jpg"><img src="photo-gallery/15.jpg" alt="Photo 15"></a>
+    <a href="#" class="gallery-item" data-full="photo-gallery/16.jpg"><img src="photo-gallery/16.jpg" alt="Photo 16"></a>
+    <a href="#" class="gallery-item" data-full="photo-gallery/17.jpg"><img src="photo-gallery/17.jpg" alt="Photo 17"></a>
+    <a href="#" class="gallery-item" data-full="photo-gallery/18.jpg"><img src="photo-gallery/18.jpg" alt="Photo 18"></a>
+    <a href="#" class="gallery-item" data-full="photo-gallery/19.jpg"><img src="photo-gallery/19.jpg" alt="Photo 19"></a>
+    <a href="#" class="gallery-item" data-full="photo-gallery/20.jpg"><img src="photo-gallery/20.jpg" alt="Photo 20"></a>
+    <a href="#" class="gallery-item" data-full="photo-gallery/21.jpg"><img src="photo-gallery/21.jpg" alt="Photo 21"></a>
+    <a href="#" class="gallery-item" data-full="photo-gallery/22.jpg"><img src="photo-gallery/22.jpg" alt="Photo 22"></a>
+    <a href="#" class="gallery-item" data-full="photo-gallery/23.jpg"><img src="photo-gallery/23.jpg" alt="Photo 23"></a>
+    <a href="#" class="gallery-item" data-full="photo-gallery/24.jpg"><img src="photo-gallery/24.jpg" alt="Photo 24"></a>
+    <a href="#" class="gallery-item" data-full="photo-gallery/25.jpg"><img src="photo-gallery/25.jpg" alt="Photo 25"></a>
+    <a href="#" class="gallery-item" data-full="photo-gallery/26.jpg"><img src="photo-gallery/26.jpg" alt="Photo 26"></a>
+    <a href="#" class="gallery-item" data-full="photo-gallery/27.jpg"><img src="photo-gallery/27.jpg" alt="Photo 27"></a>
+    <a href="#" class="gallery-item" data-full="photo-gallery/28.jpg"><img src="photo-gallery/28.jpg" alt="Photo 28"></a>
+    <a href="#" class="gallery-item" data-full="photo-gallery/29.jpg"><img src="photo-gallery/29.jpg" alt="Photo 29"></a>
+    <a href="#" class="gallery-item" data-full="photo-gallery/30.jpg"><img src="photo-gallery/30.jpg" alt="Photo 30"></a>
+    <a href="#" class="gallery-item" data-full="photo-gallery/31.jpg"><img src="photo-gallery/31.jpg" alt="Photo 31"></a>
+    <a href="#" class="gallery-item" data-full="photo-gallery/32.jpg"><img src="photo-gallery/32.jpg" alt="Photo 32"></a>
+    <a href="#" class="gallery-item" data-full="photo-gallery/33.jpg"><img src="photo-gallery/33.jpg" alt="Photo 33"></a>
+    <a href="#" class="gallery-item" data-full="photo-gallery/34.jpg"><img src="photo-gallery/34.jpg" alt="Photo 34"></a>
+    <a href="#" class="gallery-item" data-full="photo-gallery/35.jpg"><img src="photo-gallery/35.jpg" alt="Photo 35"></a>
+    <a href="#" class="gallery-item" data-full="photo-gallery/36.jpg"><img src="photo-gallery/36.jpg" alt="Photo 36"></a>
+    <a href="#" class="gallery-item" data-full="photo-gallery/37.jpg"><img src="photo-gallery/37.jpg" alt="Photo 37"></a>
+    <a href="#" class="gallery-item" data-full="photo-gallery/38.jpg"><img src="photo-gallery/38.jpg" alt="Photo 38"></a>
+    <a href="#" class="gallery-item" data-full="photo-gallery/39.jpg"><img src="photo-gallery/39.jpg" alt="Photo 39"></a>
+    <a href="#" class="gallery-item" data-full="photo-gallery/40.jpg"><img src="photo-gallery/40.jpg" alt="Photo 40"></a>
+    <a href="#" class="gallery-item" data-full="photo-gallery/41.jpg"><img src="photo-gallery/41.jpg" alt="Photo 41"></a>
+    <a href="#" class="gallery-item" data-full="photo-gallery/42.jpg"><img src="photo-gallery/42.jpg" alt="Photo 42"></a>
+    <a href="#" class="gallery-item" data-full="photo-gallery/43.jpg"><img src="photo-gallery/43.jpg" alt="Photo 43"></a>
+    <a href="#" class="gallery-item" data-full="photo-gallery/44.jpg"><img src="photo-gallery/44.jpg" alt="Photo 44"></a>
+    <a href="#" class="gallery-item" data-full="photo-gallery/45.jpg"><img src="photo-gallery/45.jpg" alt="Photo 45"></a>
+    <a href="#" class="gallery-item" data-full="photo-gallery/46.jpg"><img src="photo-gallery/46.jpg" alt="Photo 46"></a>
+    <a href="#" class="gallery-item" data-full="photo-gallery/47.jpg"><img src="photo-gallery/47.jpg" alt="Photo 47"></a>
+    <a href="#" class="gallery-item" data-full="photo-gallery/48.jpg"><img src="photo-gallery/48.jpg" alt="Photo 48"></a>
+    <a href="#" class="gallery-item" data-full="photo-gallery/49.jpg"><img src="photo-gallery/49.jpg" alt="Photo 49"></a>
+    <a href="#" class="gallery-item" data-full="photo-gallery/50.jpg"><img src="photo-gallery/50.jpg" alt="Photo 50"></a>
+    <a href="#" class="gallery-item" data-full="photo-gallery/51.jpg"><img src="photo-gallery/51.jpg" alt="Photo 51"></a>
+    <a href="#" class="gallery-item" data-full="photo-gallery/52.jpg"><img src="photo-gallery/52.jpg" alt="Photo 52"></a>
+    <a href="#" class="gallery-item" data-full="photo-gallery/53.jpg"><img src="photo-gallery/53.jpg" alt="Photo 53"></a>
+    <a href="#" class="gallery-item" data-full="photo-gallery/54.jpg"><img src="photo-gallery/54.jpg" alt="Photo 54"></a>
+    <a href="#" class="gallery-item" data-full="photo-gallery/55.jpg"><img src="photo-gallery/55.jpg" alt="Photo 55"></a>
+    <a href="#" class="gallery-item" data-full="photo-gallery/56.jpg"><img src="photo-gallery/56.jpg" alt="Photo 56"></a>
+    <a href="#" class="gallery-item" data-full="photo-gallery/57.jpg"><img src="photo-gallery/57.jpg" alt="Photo 57"></a>
+    <a href="#" class="gallery-item" data-full="photo-gallery/58.jpg"><img src="photo-gallery/58.jpg" alt="Photo 58"></a>
+    <a href="#" class="gallery-item" data-full="photo-gallery/59.jpg"><img src="photo-gallery/59.jpg" alt="Photo 59"></a>
+    <a href="#" class="gallery-item" data-full="photo-gallery/60.jpg"><img src="photo-gallery/60.jpg" alt="Photo 60"></a>
+    <a href="#" class="gallery-item" data-full="photo-gallery/61.jpg"><img src="photo-gallery/61.jpg" alt="Photo 61"></a>
+    <a href="#" class="gallery-item" data-full="photo-gallery/62.jpg"><img src="photo-gallery/62.jpg" alt="Photo 62"></a>
+    <a href="#" class="gallery-item" data-full="photo-gallery/63.jpg"><img src="photo-gallery/63.jpg" alt="Photo 63"></a>
+    <a href="#" class="gallery-item" data-full="photo-gallery/64.jpg"><img src="photo-gallery/64.jpg" alt="Photo 64"></a>
+    <a href="#" class="gallery-item" data-full="photo-gallery/65.jpg"><img src="photo-gallery/65.jpg" alt="Photo 65"></a>
+    <a href="#" class="gallery-item" data-full="photo-gallery/66.jpg"><img src="photo-gallery/66.jpg" alt="Photo 66"></a>
+    <a href="#" class="gallery-item" data-full="photo-gallery/67.jpg"><img src="photo-gallery/67.jpg" alt="Photo 67"></a>
+    <a href="#" class="gallery-item" data-full="photo-gallery/68.jpg"><img src="photo-gallery/68.jpg" alt="Photo 68"></a>
+    <a href="#" class="gallery-item" data-full="photo-gallery/69.jpg"><img src="photo-gallery/69.jpg" alt="Photo 69"></a>
+    <a href="#" class="gallery-item" data-full="photo-gallery/70.jpg"><img src="photo-gallery/70.jpg" alt="Photo 70"></a>
+    <a href="#" class="gallery-item" data-full="photo-gallery/71.jpg"><img src="photo-gallery/71.jpg" alt="Photo 71"></a>
+    <a href="#" class="gallery-item" data-full="photo-gallery/72.jpg"><img src="photo-gallery/72.jpg" alt="Photo 72"></a>
+    <a href="#" class="gallery-item" data-full="photo-gallery/73.jpg"><img src="photo-gallery/73.jpg" alt="Photo 73"></a>
+    <a href="#" class="gallery-item" data-full="photo-gallery/74.jpg"><img src="photo-gallery/74.jpg" alt="Photo 74"></a>
+    <a href="#" class="gallery-item" data-full="photo-gallery/75.jpg"><img src="photo-gallery/75.jpg" alt="Photo 75"></a>
+    <a href="#" class="gallery-item" data-full="photo-gallery/76.jpg"><img src="photo-gallery/76.jpg" alt="Photo 76"></a>
+    <a href="#" class="gallery-item" data-full="photo-gallery/77.jpg"><img src="photo-gallery/77.jpg" alt="Photo 77"></a>
+    <a href="#" class="gallery-item" data-full="photo-gallery/78.jpg"><img src="photo-gallery/78.jpg" alt="Photo 78"></a>
+    <a href="#" class="gallery-item" data-full="photo-gallery/79.jpg"><img src="photo-gallery/79.jpg" alt="Photo 79"></a>
+    <a href="#" class="gallery-item" data-full="photo-gallery/80.jpg"><img src="photo-gallery/80.jpg" alt="Photo 80"></a>
+    <a href="#" class="gallery-item" data-full="photo-gallery/81.jpg"><img src="photo-gallery/81.jpg" alt="Photo 81"></a>
+    <a href="#" class="gallery-item" data-full="photo-gallery/82.jpg"><img src="photo-gallery/82.jpg" alt="Photo 82"></a>
+    <a href="#" class="gallery-item" data-full="photo-gallery/83.jpg"><img src="photo-gallery/83.jpg" alt="Photo 83"></a>
+    <a href="#" class="gallery-item" data-full="photo-gallery/84.jpg"><img src="photo-gallery/84.jpg" alt="Photo 84"></a>
+    <a href="#" class="gallery-item" data-full="photo-gallery/85.jpg"><img src="photo-gallery/85.jpg" alt="Photo 85"></a>
+    <a href="#" class="gallery-item" data-full="photo-gallery/86.jpg"><img src="photo-gallery/86.jpg" alt="Photo 86"></a>
+    <a href="#" class="gallery-item" data-full="photo-gallery/87.jpg"><img src="photo-gallery/87.jpg" alt="Photo 87"></a>
+    <a href="#" class="gallery-item" data-full="photo-gallery/88.jpg"><img src="photo-gallery/88.jpg" alt="Photo 88"></a>
+    <a href="#" class="gallery-item" data-full="photo-gallery/89.jpg"><img src="photo-gallery/89.jpg" alt="Photo 89"></a>
+    <a href="#" class="gallery-item" data-full="photo-gallery/90.jpg"><img src="photo-gallery/90.jpg" alt="Photo 90"></a>
+    <a href="#" class="gallery-item" data-full="photo-gallery/91.jpg"><img src="photo-gallery/91.jpg" alt="Photo 91"></a>
+    <a href="#" class="gallery-item" data-full="photo-gallery/92.jpg"><img src="photo-gallery/92.jpg" alt="Photo 92"></a>
+    <a href="#" class="gallery-item" data-full="photo-gallery/93.jpg"><img src="photo-gallery/93.jpg" alt="Photo 93"></a>
+    <a href="#" class="gallery-item" data-full="photo-gallery/94.jpg"><img src="photo-gallery/94.jpg" alt="Photo 94"></a>
+    <a href="#" class="gallery-item" data-full="photo-gallery/95.jpg"><img src="photo-gallery/95.jpg" alt="Photo 95"></a>
+    <a href="#" class="gallery-item" data-full="photo-gallery/96.jpg"><img src="photo-gallery/96.jpg" alt="Photo 96"></a>
+    <a href="#" class="gallery-item" data-full="photo-gallery/97.jpg"><img src="photo-gallery/97.jpg" alt="Photo 97"></a>
+    <a href="#" class="gallery-item" data-full="photo-gallery/98.jpg"><img src="photo-gallery/98.jpg" alt="Photo 98"></a>
+    <a href="#" class="gallery-item" data-full="photo-gallery/99.jpg"><img src="photo-gallery/99.jpg" alt="Photo 99"></a>
+  </div>
+</section>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <div class="lightbox-content">
+    <button class="lightbox-close" id="lightbox-close" aria-label="Close">×</button>
+    <button class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Previous">‹</button>
+    <button class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next">›</button>
+    <img id="lightbox-img" class="lightbox-img" src="" alt="">
+  </div>
+</div>
+
+<footer>
+  <p>© 2026 Olha Ganenko, Wizażystka</p>
+</footer>
+
+<script>
+  // Menu hamburger
+  const hamburger = document.querySelector('.hamburger');
+  const navMenu = document.querySelector('.nav-menu');
+  const navLinks = document.querySelectorAll('.nav-link');
+
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('active');
+    navMenu.classList.toggle('active');
+  });
+
+  navLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      hamburger.classList.remove('active');
+      navMenu.classList.remove('active');
+    });
+  });
+
+  // Lightbox + keyboard navigation
+  const galleryItems = Array.from(document.querySelectorAll('.gallery-item'));
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+  const btnClose = document.getElementById('lightbox-close');
+  const btnNext = document.querySelector('.lightbox-next');
+  const btnPrev = document.querySelector('.lightbox-prev');
+  let currentIndex = -1;
+
+  function openLightbox(index) {
+    const src = galleryItems[index].getAttribute('data-full');
+    lightboxImg.src = src;
+    lightbox.classList.add('active');
+    lightbox.setAttribute('aria-hidden','false');
+    document.body.style.overflow = 'hidden';
+    currentIndex = index;
+  }
+
+  function closeLightbox() {
+    lightbox.classList.remove('active');
+    lightbox.setAttribute('aria-hidden','true');
+    document.body.style.overflow = '';
+    lightboxImg.src = '';
+    currentIndex = -1;
+  }
+
+  function showNext() {
+    if (currentIndex < 0) return;
+    const next = (currentIndex + 1) % galleryItems.length;
+    openLightbox(next);
+  }
+
+  function showPrev() {
+    if (currentIndex < 0) return;
+    const prev = (currentIndex - 1 + galleryItems.length) % galleryItems.length;
+    openLightbox(prev);
+  }
+
+  galleryItems.forEach((item, idx) => {
+    item.addEventListener('click', (e) => {
+      e.preventDefault();
+      openLightbox(idx);
+    });
+  });
+
+  btnClose.addEventListener('click', closeLightbox);
+
+  lightbox.addEventListener('click', (e) => {
+    if (e.target === lightbox || e.target === lightboxImg) {
+      closeLightbox();
+    }
+  });
+
+  btnPrev.addEventListener('click', (e) => {
+    e.stopPropagation();
+    showPrev();
+  });
+
+  btnNext.addEventListener('click', (e) => {
+    e.stopPropagation();
+    showNext();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (lightbox.classList.contains('active')) {
+      if (e.key === 'Escape') {
+        closeLightbox();
+      } else if (e.key === 'ArrowRight') {
+        showNext();
+      } else if (e.key === 'ArrowLeft') {
+        showPrev();
+      }
+    }
+  });
+  btnNext.addEventListener('click', (e) => { e.stopPropagation(); showNext(); });
+  btnPrev.addEventListener('click', (e) => { e.stopPropagation(); showPrev(); });
+
+  // Close when clicking outside image
+  lightbox.addEventListener('click', (e) => {
+    if (e.target === lightbox) closeLightbox();
+  });
+
+  // Keyboard navigation
+  document.addEventListener('keydown', (e) => {
+    if (!lightbox.classList.contains('active')) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowRight') showNext();
+    if (e.key === 'ArrowLeft') showPrev();
+  });
+</script>
+
+</body>
+</html>
+
