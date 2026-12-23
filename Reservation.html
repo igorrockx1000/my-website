@@ -65,27 +65,28 @@
     <label for="message">Twoja wiadomość</label>
     <textarea id="message" name="message" rows="6" required style="width: 100%; padding: 10px; margin: 8px 0 16px; border-radius: 8px; border: 1px solid #555; background: #2a2a2a; color: #e0e0e0;"></textarea>
 
-    <button type="button" onclick="sendReservation()" style="display: block; width: fit-content; padding: 14px 32px; background: #C71585; color: white; text-decoration: none; border-radius: 30px; margin: 0 auto; border: none; cursor: pointer; transition: 0.3s; box-shadow: 0 4px 15px rgba(199,21,133, 0.3); font-size: 16px; font-weight: 500;">Wyślij wiadomość</button>
+    <button type="submit" style="display: block; width: fit-content; padding: 14px 32px; background: #C71585; color: white; text-decoration: none; border-radius: 30px; margin: 0 auto; border: none; cursor: pointer; transition: 0.3s; box-shadow: 0 4px 15px rgba(199,21,133, 0.3); font-size: 16px; font-weight: 500;">Wyślij wiadomość</button>
   </form>
   </main>
 
   <script>
-    function sendReservation() {
+    function sendReservation(event) {
+      event.preventDefault();
+
       const fullName = document.getElementById('fullName').value.trim();
       const email = document.getElementById('email').value.trim();
       const message = document.getElementById('message').value.trim();
 
-      if (!fullName || !email || !message) {
-        alert('Proszę wypełnić wszystkie pola!');
-        return;
-      }
-
       const emailBody = `Imię i nazwisko: ${fullName}\nEmail od klienta: ${email}\n\nWiadomość:\n${message}`;
-      const mailtoLink = `mailto:olch171094@gmail.com?subject=Nowa rezerwacja od ${encodeURIComponent(fullName)}&body=${encodeURIComponent(emailBody)}`;
-      
-      window.location.href = mailtoLink;
-      alert('Otworzy się domyślny program poczty. Prosimy wysłać wiadomość.');
+      const gmailLink = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent('olch171094@gmail.com')}&su=${encodeURIComponent(`Nowa rezerwacja od ${fullName}`)}&body=${encodeURIComponent(emailBody)}`;
+
+      const gmailWindow = window.open(gmailLink, '_blank', 'noopener,noreferrer');
+      if (!gmailWindow) {
+        window.location.href = gmailLink;
+      }
     }
+
+    document.getElementById('reservationForm').addEventListener('submit', sendReservation);
 
     const hamburger = document.querySelector('.hamburger');
     const navMenu = document.querySelector('.nav-menu');
