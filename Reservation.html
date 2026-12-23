@@ -78,12 +78,9 @@
       const message = document.getElementById('message').value.trim();
 
       const emailBody = `Imię i nazwisko: ${fullName}\nEmail od klienta: ${email}\n\nWiadomość:\n${message}`;
-      const gmailLink = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent('olch171094@gmail.com')}&su=${encodeURIComponent(`Nowa rezerwacja od ${fullName}`)}&body=${encodeURIComponent(emailBody)}`;
+      const mailtoLink = `mailto:olch171094@gmail.com?subject=${encodeURIComponent(`Nowa rezerwacja od ${fullName}`)}&body=${encodeURIComponent(emailBody)}`;
 
-      const gmailWindow = window.open(gmailLink, '_blank', 'noopener,noreferrer');
-      if (!gmailWindow) {
-        window.location.href = gmailLink;
-      }
+      window.location.href = mailtoLink;
     }
 
     document.getElementById('reservationForm').addEventListener('submit', sendReservation);
