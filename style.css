@@ -237,11 +237,12 @@ body {
   position: relative;
   z-index: 1;
   background: rgba(30, 20, 30, 0.7);
-  padding: 60px;
+  padding: 32px;
   text-align: center;
   border-radius: 20px;
   border: 1px solid rgba(199,21,133, 0.3);
   backdrop-filter: blur(10px);
+  transform: translateY(40px);
 }
 
 .hero h1 {
@@ -263,7 +264,7 @@ body {
 
   .hero-content {
     width: min(92vw, 560px);
-    padding: 40px 24px;
+    padding: 24px 16px;
   }
 
   .hero h1 {
@@ -656,7 +657,7 @@ footer a:hover {
 
 @media (max-width: 480px) {
   .hero-content {
-    padding: 30px;
+    padding: 18px;
   }
 
   .hero h1 {
